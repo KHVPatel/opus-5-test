@@ -1,0 +1,230 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="Shape_Ground_A"]
+size = Vector2(288, 72)
+
+[sub_resource type="RectangleShape2D" id="Shape_Plat_B"]
+size = Vector2(160, 72)
+
+[sub_resource type="RectangleShape2D" id="Shape_Plat_C"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_Plat_D"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_Plat_E"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_Plat_F"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_Plat_G"]
+size = Vector2(128, 72)
+
+[sub_resource type="RectangleShape2D" id="Shape_Ground_H"]
+size = Vector2(352, 72)
+
+[sub_resource type="RectangleShape2D" id="Shape_Wall_Left"]
+size = Vector2(32, 384)
+
+[sub_resource type="RectangleShape2D" id="Shape_Wall_Right"]
+size = Vector2(32, 384)
+
+[sub_resource type="RectangleShape2D" id="Shape_Exit"]
+size = Vector2(32, 48)
+
+[sub_resource type="RectangleShape2D" id="Shape_KillZone"]
+size = Vector2(1920, 64)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Ground_A" type="StaticBody2D" parent="."]
+position = Vector2(144, 324)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground_A"]
+shape = SubResource("Shape_Ground_A")
+
+[node name="Rect" type="ColorRect" parent="Ground_A"]
+offset_left = -144.0
+offset_top = -36.0
+offset_right = 144.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.49019608, 0.5294118, 0.59607846, 1)
+
+[node name="Plat_B" type="StaticBody2D" parent="."]
+position = Vector2(432, 324)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_B"]
+shape = SubResource("Shape_Plat_B")
+
+[node name="Rect" type="ColorRect" parent="Plat_B"]
+offset_left = -80.0
+offset_top = -36.0
+offset_right = 80.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.49019608, 0.5294118, 0.59607846, 1)
+
+[node name="Plat_C" type="StaticBody2D" parent="."]
+position = Vector2(640, 248)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_C"]
+shape = SubResource("Shape_Plat_C")
+
+[node name="Rect" type="ColorRect" parent="Plat_C"]
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.49019608, 0.5294118, 0.59607846, 1)
+
+[node name="Plat_D" type="StaticBody2D" parent="."]
+position = Vector2(832, 200)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_D"]
+shape = SubResource("Shape_Plat_D")
+
+[node name="Rect" type="ColorRect" parent="Plat_D"]
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.49019608, 0.5294118, 0.59607846, 1)
+
+[node name="Plat_E" type="StaticBody2D" parent="."]
+position = Vector2(1016, 200)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_E"]
+shape = SubResource("Shape_Plat_E")
+
+[node name="Rect" type="ColorRect" parent="Plat_E"]
+offset_left = -56.0
+offset_top = -8.0
+offset_right = 56.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.49019608, 0.5294118, 0.59607846, 1)
+
+[node name="Plat_F" type="StaticBody2D" parent="."]
+position = Vector2(1216, 248)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_F"]
+shape = SubResource("Shape_Plat_F")
+
+[node name="Rect" type="ColorRect" parent="Plat_F"]
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.49019608, 0.5294118, 0.59607846, 1)
+
+[node name="Plat_G" type="StaticBody2D" parent="."]
+position = Vector2(1424, 324)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_G"]
+shape = SubResource("Shape_Plat_G")
+
+[node name="Rect" type="ColorRect" parent="Plat_G"]
+offset_left = -64.0
+offset_top = -36.0
+offset_right = 64.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.49019608, 0.5294118, 0.59607846, 1)
+
+[node name="Ground_H" type="StaticBody2D" parent="."]
+position = Vector2(1744, 324)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground_H"]
+shape = SubResource("Shape_Ground_H")
+
+[node name="Rect" type="ColorRect" parent="Ground_H"]
+offset_left = -176.0
+offset_top = -36.0
+offset_right = 176.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.49019608, 0.5294118, 0.59607846, 1)
+
+[node name="Wall_Left" type="StaticBody2D" parent="."]
+position = Vector2(-16, 192)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall_Left"]
+shape = SubResource("Shape_Wall_Left")
+
+[node name="Wall_Right" type="StaticBody2D" parent="."]
+position = Vector2(1936, 192)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall_Right"]
+shape = SubResource("Shape_Wall_Right")
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(1840, 264)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("Shape_Exit")
+
+[node name="Rect" type="ColorRect" parent="Exit"]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(1, 0.8235294, 0.24705882, 1)
+
+[node name="KillZone" type="Area2D" parent="."]
+position = Vector2(960, 416)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("Shape_KillZone")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(64, 272)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="WinLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 56.0
+offset_bottom = 79.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Level Complete"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Exit" to="." method="_on_exit_body_entered"]
+[connection signal="body_entered" from="KillZone" to="." method="_on_kill_zone_body_entered"]
