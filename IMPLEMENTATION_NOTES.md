@@ -186,3 +186,9 @@ Rather than only eyeballing it, I verified the build two ways:
 6. **Fixed-height jump plus no coyote time is unforgiving in a way the generous gaps hide.**
    Nothing in the level exposes it, but it is the first thing I would expect a playtester to
    complain about, and `BL-001`/`BL-002` are the backlog items that fix it.
+7. **Godot generated `scripts/*.gd.uid` files** that `SET-006`'s file tree does not mention.
+   Godot 4.4+ creates a `.uid` sidecar for every script, and Godot's own guidance is to
+   commit them, so they are committed here. But `SET-006` says the project contains
+   "exactly these authored files", so a strict evaluator would mark `A1.11` and `A1.12`
+   FAIL for *every* Godot 4.7 implementation. **Second recommendation for `Rev 1.1`:** note
+   in `SET-006` that engine-generated `.uid` files are expected and should be committed.
