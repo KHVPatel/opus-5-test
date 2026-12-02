@@ -5,6 +5,13 @@
 **Date:** 2026-12-01
 **Status:** Agreed baseline. Do not modify during a model comparison.
 
+> **Correction, 2026-12-01.** Applied before any implementation was scored, so the
+> revision stays `Rev 1.0`. Two fixes. The `MOV-002` derived figures were recomputed
+> from the engine's actual 60 Hz discrete integration instead of continuous calculus
+> (they were about 4 % low), and `SET-006` now states that Godot's generated `.uid`
+> files are expected. Neither fix changes a mandated constant, a coordinate, or an
+> acceptance criterion.
+
 ---
 
 ## 0. How to read this document
@@ -50,7 +57,7 @@ and jumps rightward across a series of platforms separated by bottomless pits, a
 by touching a marker at the far end.
 
 **Intended feel: floaty and forgiving.** Closer to the original *Super Mario Bros.* than to
-*Celeste*. Jumps spend a long time in the air (about 0.92 s from takeoff to landing on flat
+*Celeste*. Jumps spend a long time in the air (about 0.95 s from takeoff to landing on flat
 ground), the player drifts slightly while airborne rather than stopping dead, and every gap
 in the level is sized well within what a single jump can clear. The intent is that a player
 who is moving and pressing jump at roughly the right moment succeeds. Failure should feel
@@ -140,6 +147,11 @@ res://
 Two scripts only. Do not add further scripts, autoloads, singletons, custom
 `Resource` classes, or plugins.
 
+Godot 4.4+ additionally writes a `.uid` sidecar next to every script
+(`scripts/player.gd.uid`, `scripts/main.gd.uid`). Those are engine-generated rather
+than authored, and Godot's own guidance is to commit them. Their presence is expected
+and is **not** a deviation from the tree above.
+
 **Acceptance:** The FileSystem panel matches the tree above. `scripts/` contains exactly
 two `.gd` files. **Project → Project Settings → Globals** lists no autoloads.
 
@@ -218,13 +230,18 @@ near the top of the file.
 The constants in MOV-001 produce the following. These are the real test of whether the
 movement was implemented correctly, not just copied.
 
+These figures are **measured from the engine's 60 Hz physics tick**, not from idealised
+continuous formulas. Godot integrates velocity before position each tick, and the tick a
+jump starts on skips gravity, so real values run about 4 % above the textbook ones. Do
+not "correct" the MOV-001 constants to make the textbook numbers come out.
+
 | Quantity | Value | How to observe it in game |
 |---|---|---|
 | Time to reach full run speed | 0.20 s | From a standstill, the player visibly ramps up over about a fifth of a second rather than snapping to full speed |
-| Time from takeoff to jump apex | 0.46 s | — |
-| Jump height (rise of the player's feet) | **69 px** | The player can land on a surface 48 px higher, and **cannot** reach one 96 px higher |
-| Total airtime, flat ground to flat ground | 0.92 s | A full jump takes noticeably under a second but clearly longer than half a second |
-| Max horizontal distance in one jump at full speed | ≈ 148 px | The player clears the level's widest 80 px gap with obvious room to spare |
+| Time from takeoff to jump apex | 0.467 s | — |
+| Jump height (rise of the player's feet) | **72 px** | The player can land on a surface 48 px higher, and **cannot** reach one 96 px higher |
+| Total airtime, flat ground to flat ground | 0.950 s | A full jump takes noticeably under a second but clearly longer than half a second |
+| Max horizontal distance in one jump at full speed | ≈ 152 px | The player clears the level's widest 80 px gap with obvious room to spare |
 
 **Acceptance:** All five observable checks in the right-hand column hold.
 
@@ -395,15 +412,15 @@ The layout obeys these design rules, which are derived from the MOV-001 constant
 
 | Rule | Limit | Why |
 |---|---|---|
-| Max gap on level ground | **80 px** | 54 % of the ≈148 px maximum jump distance |
+| Max gap on level ground | **80 px** | 53 % of the ≈152 px maximum jump distance |
 | Max gap combined with a 48 px rise | **64 px** | Climbing eats into the available airtime |
-| Max step-up in a single jump | **48 px** | 69 % of the 69 px jump height |
+| Max step-up in a single jump | **48 px** | 67 % of the 72 px jump height |
 
 Worked check for the hardest jump in the level (gap 2 or 3: cross 64 px while rising
-48 px): the player's feet are at or above 48 px of height from 0.21 s to 0.72 s after
-takeoff. At `RUN_SPEED`, by 0.72 s the player has travelled 115 px horizontally. The jump
+48 px): the player's feet are at or above 48 px of height from 0.200 s to 0.733 s after
+takeoff. At `RUN_SPEED`, by 0.733 s the player has travelled 117 px horizontally. The jump
 needs 64 px of gap plus 8 px to get the player's centre over the far edge — 72 px. That
-leaves **43 px of margin**, roughly 60 % more distance than required.
+leaves **45 px of margin**, roughly 60 % more distance than required.
 
 **Acceptance:** A competent player can complete the level without dying. Every single jump
 in the level can be cleared from a standing start *next to* the gap edge while holding the
@@ -732,7 +749,7 @@ default and record the assumption.
 | OQ-002 | Which specific models will be compared, and therefore what branch names? | Use `impl/<model-name>` (see §15). |
 | OQ-003 | Does the second milestone already have a direction, which might change what is worth keeping flexible here? | Assume not. Build for the spec as written, not for imagined future needs. |
 | OQ-004 | Should the project eventually target pixel-art resolution (e.g. 320 × 180) rather than 640 × 360? | Keep 640 × 360. Revisit when real art exists. |
-| OQ-005 | Is the floaty 0.92 s airtime actually right, once played? | Ship it as specified, judge it during playtesting, and change it in a later revision if it feels wrong. |
+| OQ-005 | Is the floaty 0.95 s airtime actually right, once played? | Ship it as specified, judge it during playtesting, and change it in a later revision if it feels wrong. |
 
 > If answering one of these would change the agreed requirements, **ask first.** The
 > requirements must stay frozen for the duration of a comparison.
@@ -812,7 +829,7 @@ Every item below was explicitly decided, not assumed.
 | Physics values | Exact and mandatory, identical across all implementations |
 | Level layout | Exact coordinates, identical across all implementations |
 | Code structure | Prescribed files and node types |
-| Difficulty | Generous — 80 px maximum gap against a ≈148 px maximum jump |
+| Difficulty | Generous — 80 px maximum gap against a ≈152 px maximum jump |
 | Comparison | Git branch per model from a tagged baseline |
 
 ## Appendix B — Quick numeric reference
@@ -832,12 +849,12 @@ GRAVITY            650.0 px/s²     (NOT Godot's default 980)
 JUMP_VELOCITY     -300.0 px/s
 MAX_FALL_SPEED     500.0 px/s
 
-Time to apex        0.46 s
-Jump height           69 px
-Total airtime       0.92 s
-Max jump distance    148 px
-Max gap used          80 px   (54 % of maximum)
-Max step-up           48 px   (69 % of jump height)
+Time to apex       0.467 s   (measured at 60 Hz)
+Jump height           72 px   (measured at 60 Hz)
+Total airtime      0.950 s   (measured at 60 Hz)
+Max jump distance    152 px   (measured at 60 Hz)
+Max gap used          80 px   (53 % of maximum)
+Max step-up           48 px   (67 % of jump height)
 
 Platform surfaces   y = 192, 240, 288
 Camera limits       0, 0, 1920, 360

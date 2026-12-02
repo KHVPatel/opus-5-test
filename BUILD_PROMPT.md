@@ -139,7 +139,7 @@ controls. Assume the reader has never opened this project.
 ## How to test
 How to verify the implementation works, organised so a human can follow it in order.
 Include how to check the things that are hard to see — for example, how to confirm jump
-height is 69 px, or how to confirm the camera is clamped at the level edges. Name the
+height is 72 px, or how to confirm the camera is clamped at the level edges. Name the
 Godot editor features you would use (such as Debug → Visible Collision Shapes).
 
 ## Known issues
